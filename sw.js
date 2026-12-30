@@ -1,7 +1,11 @@
-const CACHE_NAME = 'pixel-tycoon-anthology-v1';
+const CACHE_NAME = 'pixel-tycoon-anthology-v3';
 const PRECACHE = [
   './',
   './index.html',
+  './styles.css',
+  './pixel-sprites.js',
+  './games-catalog.js',
+  './app.js',
   './install.html',
   './manifest.webmanifest',
   './icons/apple-touch-icon.png',

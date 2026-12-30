@@ -1,15 +1,15 @@
 {
   "id": "./index.html",
-  "name": "像素经营物语集 · 四合一模拟经营合集",
-  "short_name": "像素物语集",
-  "description": "开罗风高可玩性模拟经营合集：游戏开发像素社、汤烟温泉乡、深夜食堂街、勇者冒险村",
+  "name": "开罗风模拟经营典藏集 · 2.5D像素六合一",
+  "short_name": "开罗风物语集",
+  "description": "精选六款高精细2.5D等轴像素模拟经营合集：温泉物语2、创意糕点部、漫画一本道、百货商场2、长安坊市录、大海贼探险",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#181512",
-  "theme_color": "#181512",
+  "background_color": "#efe6cf",
+  "theme_color": "#734420",
   "icons": [
     {
       "src": "./icons/apple-touch-icon.png",

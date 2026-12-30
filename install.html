@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="像素物语集" />
-  <meta name="theme-color" content="#181512" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="开罗风物语集" />
+  <meta name="theme-color" content="#734420" />
+  <meta name="format-detection" content="telephone=no" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
-  <title>像素经营物语集 · 安装到 iOS 桌面</title>
+  <title>开罗风模拟经营典藏集 · 安装到 iOS 桌面</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100dvh;
-      background: #181512;
-      color: #f5efe6;
+      background: #efe6cf;
+      color: #28190d;
       font-family: 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
       display: flex;
       flex-direction: column;
@@ -29,9 +30,9 @@
       display: none;
       width: 100%;
       max-width: 420px;
-      background: rgba(235, 169, 55, 0.16);
-      border: 1px solid #eba937;
-      color: #ffe2a8;
+      background: #fff3c4;
+      border: 2px solid #4a2b13;
+      color: #361c04;
       border-radius: 12px;
       padding: 0.75rem 0.875rem;
       margin-bottom: 0.875rem;
@@ -42,26 +43,29 @@
     .card {
       max-width: 420px;
       width: 100%;
-      background: #221d19;
-      border: 1px solid #3b322a;
+      background: #fffdf7;
+      border: 3px solid #4a2b13;
       border-radius: 20px;
+      box-shadow: 0 6px 0 rgba(74, 43, 19, 0.18);
       padding: 1.5rem 1.25rem;
       text-align: center;
     }
     .app-icon {
-      width: 88px;
-      height: 88px;
+      width: 92px;
+      height: 92px;
       border-radius: 20px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      border: 2px solid #4a2b13;
+      image-rendering: pixelated;
       margin-bottom: 0.75rem;
     }
     h1 {
       margin: 0 0 0.35rem;
       font-size: 1.25rem;
+      color: #4a2b13;
     }
     .sub {
       margin: 0 0 1.25rem;
-      color: #b5a696;
+      color: #695039;
       font-size: 0.875rem;
       line-height: 1.55;
     }
@@ -69,9 +73,11 @@
       display: block;
       width: 100%;
       text-decoration: none;
-      background: #eba937;
-      color: #1f1403;
-      font-weight: 700;
+      background: #ffca38;
+      color: #361c04;
+      border: 2px solid #4a2b13;
+      box-shadow: 0 3px 0 #4a2b13;
+      font-weight: 800;
       font-size: 1rem;
       padding: 0.875rem 1rem;
       border-radius: 12px;
@@ -79,15 +85,14 @@
     .guide-box {
       margin-top: 1.125rem;
       padding: 0.875rem;
-      background: #15120f;
-      border: 1px solid #3b322a;
+      background: #f6edd8;
       border-radius: 12px;
       text-align: left;
       font-size: 0.8125rem;
-      color: #e8dfd3;
+      color: #3b2412;
       line-height: 1.65;
     }
-    .guide-box strong { color: #eba937; }
+    .guide-box strong { color: #9c5206; }
   </style>
 </head>
 <body>
@@ -95,14 +100,14 @@
     检测到微信 / 企微内打开：若需将合集固定到 iOS 桌面，请点右上角 <strong>···</strong> 选择 <strong>「在默认浏览器 (Safari) 中打开」</strong>；你也可以直接点下方按钮开玩！
   </div>
   <main class="card">
-    <img class="app-icon" src="./icons/icon-192.png" alt="像素经营物语集图标" />
-    <h1>像素经营物语集 (4合1)</h1>
-    <p class="sub">像素游戏社 · 汤烟温泉乡 · 深夜食堂街 · 勇者冒险村</p>
-    <a class="btn-primary" href="./index.html">进入四合一集锦大厅</a>
+    <img class="app-icon" src="./icons/icon-192.png" alt="开罗风模拟经营典藏集图标" />
+    <h1>开罗风模拟经营典藏集 (6合1)</h1>
+    <p class="sub">温泉物语2 · 创意糕点部 · 漫画一本道 · 百货商场2 · 长安坊市录 · 大海贼探险</p>
+    <a class="btn-primary" href="./index.html">进入六合一典藏大厅</a>
     <div class="guide-box">
       <div><strong>安装到 iOS 桌面畅玩：</strong></div>
       <div>1. 在 <strong>Safari</strong> 中点底部 <strong>分享 [↑]</strong> → <strong>「添加到主屏幕」</strong>。</div>
-      <div>2. 桌面即生成无边框独立图标，四款经营存档均自动保存并支持断网离线游玩！</div>
+      <div>2. 桌面即生成无边框独立像素图标，六款 2.5D 等轴经营存档均自动保存并支持离线游玩！</div>
     </div>
   </main>
   <script>
