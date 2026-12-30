@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pixel-tycoon-anthology-v4';
+const CACHE_NAME = 'pixel-tycoon-anthology-v5';
 const PRECACHE = [
   './',
   './index.html',
