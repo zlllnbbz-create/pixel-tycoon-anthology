@@ -6,20 +6,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="开罗风物语集" />
+  <meta name="apple-mobile-web-app-title" content="3D微缩物语集" />
   <meta name="theme-color" content="#734420" />
   <meta name="format-detection" content="telephone=no" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="stylesheet" href="./styles.css" />
-  <title>开罗风模拟经营典藏集 · 2.5D等轴像素六合一</title>
+  <title>3D立体微缩模拟经营典藏集 · Kenney 3D 六合一</title>
 </head>
 <body data-view="hub">
   <header class="masthead">
     <div class="nav-left">
       <button type="button" class="k-btn k-btn-gold game-only" id="back-hub-btn">← 典藏大厅 (6款)</button>
-      <h1 class="brand-title" id="top-brand-title">开罗风模拟经营典藏集</h1>
+      <h1 class="brand-title" id="top-brand-title">3D立体微缩模拟经营典藏集</h1>
       <select id="game-select" class="k-select game-only" aria-label="快速切换模拟经营游戏">
         <option value="onsen">温泉物语2 · 汤烟名宿</option>
         <option value="cakery">创意糕点部 · 梦幻西点</option>
@@ -51,13 +51,13 @@
   </header>
 
   <!-- =====================================================================
-       VIEW 1: 6-GAME KAIROSOFT ANTHOLOGY SELECTOR HUB (3x2)
+       VIEW 1: 6-GAME VOLUMETRIC 3D DIORAMA SELECTOR HUB (3x2)
        ===================================================================== -->
-  <main class="hub-wrap" aria-label="六合一开罗风模拟经营选择大厅">
+  <main class="hub-wrap" aria-label="六合一3D微缩模拟经营选择大厅">
     <div class="hub-header-bar">
       <div>
-        <h2>精选六款高耐玩度 2.5D 剖面等轴像素经营物语</h2>
-        <p>采用 2:1 斜向等轴建筑剖面与同色系选择性描边工艺，含相性预兆、三层秘方可视化合成、客流狂热潮与六款独立存档。</p>
+        <h2>精选六款真 3D 立体微缩模型（Diorama）模拟经营物语</h2>
+        <p>内置 47 款 Kenney CC0 3D 立体模型与 Three.js 实时柔和阴影、多层地层基座、360° 自动剖面墙及骨骼动画小人（支持 3D 微缩 / 2.5D 像素滤镜双模切换）。</p>
       </div>
       <span class="sec-sub" id="hub-trophy-total">总殿堂奖杯 0 / 18</span>
     </div>
@@ -66,18 +66,23 @@
   </main>
 
   <!-- =====================================================================
-       VIEW 2: 2.5D ISOMETRIC DOLLHOUSE WORKSPACE
+       VIEW 2: VOLUMETRIC 3D DIORAMA WORKSPACE
        ===================================================================== -->
-  <div class="game-workspace" aria-label="2.5D等轴像素沙盘与经营笔记本">
+  <div class="game-workspace" aria-label="3D微缩沙盘与经营笔记本">
     <section class="iso-stage-col">
       <div class="iso-viewport-frame" id="iso-viewport-frame">
-        <canvas id="iso-canvas" width="1152" height="720" aria-label="2.5D斜向等轴像素经营沙盘"></canvas>
+        <canvas id="webgl-stage" aria-label="Three.js 3D立体微缩经营沙盘"></canvas>
+        <canvas id="hud-overlay-canvas" aria-hidden="true"></canvas>
+        <div class="stage-cam-hud" aria-label="3D视角与画风控制">
+          <button type="button" class="cam-pill-btn" id="cam-rotate-btn" title="快捷键 Q / E">⟲ 旋转 90°</button>
+          <button type="button" class="cam-pill-btn" id="pixel-shader-btn" title="切换高清3D微缩与2.5D立体像素渲染">✨ 3D微缩</button>
+        </div>
       </div>
 
       <div class="stage-bar">
         <div class="stage-bar-info">
-          <strong id="tile-info-title">在沙盘移动预览立体设施，点击空白地块即可落成建造</strong>
-          <span id="tile-info-sub">靠近契合设施时地面会自动亮起红色虚线「相性预兆」！</span>
+          <strong id="tile-info-title">在 3D 微缩沙盘移动预览立体设施，点击空白地块即可落成建造</strong>
+          <span id="tile-info-sub">按 Q/E 或右上角可 360° 旋转剖面视角；靠近契合设施自动亮起「相性预兆」连线！</span>
         </div>
         <div class="stage-bar-actions" id="tile-info-btns"></div>
       </div>
@@ -111,11 +116,11 @@
         <button type="button" role="tab" class="k-tab" id="ktab-award" aria-selected="false" aria-controls="kpanel-award">大奖存档</button>
       </div>
 
-      <!-- TAB 1: ISOMETRIC FACILITY PALETTE & LIVE CHRONICLE -->
+      <!-- TAB 1: 3D FACILITY PALETTE & SYNERGY CLUES -->
       <div id="kpanel-build" role="tabpanel" aria-labelledby="ktab-build" class="k-tabpanel">
         <section class="k-section">
           <div class="sec-head">
-            <h2>2.5D 立体设施名录</h2>
+            <h2>3D 立体设施名录</h2>
             <span class="sec-sub" id="plot-count-label">已布局 4 / 36 格</span>
           </div>
           <div class="palette-grid" id="palette-grid"></div>
@@ -129,7 +134,7 @@
           <div class="k-row is-gold">
             <div class="k-row-info">
               <strong id="clue-title">探索中...</strong>
-              <span id="clue-desc">将契合设施建在相邻菱形格内</span>
+              <span id="clue-desc">将契合设施建在相邻格内</span>
             </div>
           </div>
           <div class="k-list" id="build-combo-mini" style="margin-top: 0.45rem;"></div>
@@ -146,7 +151,7 @@
 
           <div class="synth-box">
             <div class="synth-stage-row">
-              <canvas id="synth-preview-canvas" width="32" height="32" aria-label="合成成品像素预览"></canvas>
+              <canvas id="synth-preview-canvas" width="128" height="128" aria-label="3D合成成品预览"></canvas>
               <div class="synth-slots">
                 <select id="slot-base" class="k-select" aria-label="第一层基底要素"></select>
                 <select id="slot-core" class="k-select" aria-label="第二层核心要素"></select>
@@ -246,7 +251,9 @@
 
   <div class="toast-pop" id="toast-pop" role="status" aria-live="polite"></div>
 
-  <script defer src="./pixel-sprites.js"></script>
+  <script defer src="./vendor/three-bundle.js"></script>
+  <script defer src="./assets/kenney-models-bundle.js"></script>
+  <script defer src="./diorama-3d.js"></script>
   <script defer src="./games-catalog.js"></script>
   <script defer src="./app.js"></script>
 </body>
