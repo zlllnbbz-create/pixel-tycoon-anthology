@@ -24,49 +24,49 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.25rem;
+      padding: 1.15rem;
     }
     .wx-tip {
       display: none;
       width: 100%;
-      max-width: 420px;
-      background: #fff3c4;
-      border: 2px solid #4a2b13;
+      max-width: 430px;
+      background: #ffe8cc;
+      border: 2.5px solid #c92a2a;
       color: #361c04;
-      border-radius: 12px;
-      padding: 0.75rem 0.875rem;
-      margin-bottom: 0.875rem;
-      font-size: 0.875rem;
+      border-radius: 14px;
+      padding: 0.8rem 0.9rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.86rem;
       line-height: 1.55;
     }
     .wx-tip.is-visible { display: block; }
     .card {
-      max-width: 420px;
+      max-width: 430px;
       width: 100%;
       background: #fffdf7;
       border: 3px solid #4a2b13;
       border-radius: 20px;
       box-shadow: 0 6px 0 rgba(74, 43, 19, 0.18);
-      padding: 1.5rem 1.25rem;
+      padding: 1.4rem 1.2rem;
       text-align: center;
     }
     .app-icon {
-      width: 92px;
-      height: 92px;
+      width: 88px;
+      height: 88px;
       border-radius: 20px;
       border: 2px solid #4a2b13;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
     }
     h1 {
-      margin: 0 0 0.35rem;
-      font-size: 1.25rem;
+      margin: 0 0 0.3rem;
+      font-size: 1.22rem;
       color: #4a2b13;
     }
     .sub {
-      margin: 0 0 1.25rem;
+      margin: 0 0 1.05rem;
       color: #695039;
-      font-size: 0.875rem;
-      line-height: 1.55;
+      font-size: 0.83rem;
+      line-height: 1.5;
     }
     .btn-primary {
       display: block;
@@ -78,10 +78,12 @@
       box-shadow: 0 3px 0 #4a2b13;
       font-weight: 800;
       font-size: 1rem;
-      padding: 0.875rem 1rem;
+      padding: 0.82rem 1rem;
       border-radius: 12px;
+      cursor: pointer;
     }
     .btn-secondary {
+      appearance: none;
       display: block;
       width: 100%;
       margin-top: 0.65rem;
@@ -89,53 +91,204 @@
       background: #fff3c4;
       color: #4a2b13;
       border: 2px solid #4a2b13;
+      font-family: inherit;
       font-weight: 800;
-      font-size: 0.9375rem;
+      font-size: 0.92rem;
       padding: 0.72rem 1rem;
       border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn-secondary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .status-msg {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      background: #ebfbee;
+      border: 1.5px solid #2b8a3e;
+      color: #1b5e20;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-align: left;
+      line-height: 1.52;
+    }
+    .status-msg.is-visible { display: block; }
+    .status-msg.is-warn {
+      background: #fff4e6;
+      border-color: #d9480f;
+      color: #9c3600;
+    }
+    .copy-btn {
+      margin-top: 0.45rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1.5px solid #4a2b13;
+      background: #ffca38;
+      color: #361c04;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
     }
     .guide-box {
-      margin-top: 1.125rem;
-      padding: 0.875rem;
+      margin-top: 1rem;
+      padding: 0.85rem;
       background: #f6edd8;
       border-radius: 12px;
       text-align: left;
       font-size: 0.8125rem;
       color: #3b2412;
-      line-height: 1.65;
+      line-height: 1.62;
     }
     .guide-box strong { color: #9c5206; }
   </style>
 </head>
 <body>
   <div class="wx-tip" id="wx-tip">
-    检测到微信 / 企微内打开：若需将合集固定到 iOS 桌面，请点右上角 <strong>···</strong> 选择 <strong>「在默认浏览器 (Safari) 中打开」</strong>；你也可以直接点下方按钮开玩！
+    <strong>当前处于微信 / 内置浏览器：</strong>iOS 系统仅允许原生 <strong>Safari</strong> 安装桌面图标。请点右上角 <strong>···</strong> 选择 <strong>「在默认浏览器 (Safari) 中打开」</strong>，或直接点下方黄色按钮立即开玩！
   </div>
   <main class="card">
     <img class="app-icon" src="./icons/icon-192.png" alt="3D立体微缩模拟经营典藏集图标" />
     <h1>3D立体微缩模拟经营典藏集 (6合1)</h1>
     <p class="sub">温泉物语2 · 创意糕点部 · 漫画一本道 · 百货商场2 · 长安坊市录 · 大海贼探险（内置 47 款 Kenney 3D 模型，支持 3D 微缩 / 2.5D 像素双模）</p>
+
     <a class="btn-primary" href="./index.html">直接进入 3D 六合一典藏大厅</a>
-    <a class="btn-secondary" href="./kairo-3d-anthology.mobileconfig">📲 下载 iOS 桌面描述文件一键安装</a>
+    <button type="button" class="btn-secondary" id="install-profile-btn">下载 iOS 桌面描述文件一键安装</button>
+
+    <div class="status-msg" id="profile-status" role="status" aria-live="polite"></div>
+
     <div class="guide-box">
       <div><strong>安装到 iPhone / iPad 主屏幕（两种方式任选）：</strong></div>
-      <div><strong>方式 A（推荐 · 免设置）：</strong>在 <strong>Safari</strong> 中点底部 <strong>分享 [↑]</strong> → 下滑点 <strong>「添加到主屏幕」</strong> → 点右上角「添加」，桌面即生成全屏独立 App！</div>
-      <div><strong>方式 B（描述文件）：</strong>点击上方「下载 iOS 桌面描述文件」，允许后前往 <strong>设置 → 已下载描述文件 → 安装</strong>。</div>
-      <div>✓ 六款 3D 沙盘独立自动存档，首次打开后支持飞行模式离线畅玩！</div>
+      <div><strong>方式 A（推荐 · 免进设置）：</strong>在 <strong>Safari</strong> 底部点 <strong>分享 [↑]</strong> → 下滑点 <strong>「添加到主屏幕」</strong> → 点右上角「添加」，直接生成全屏离线独立 App！</div>
+      <div><strong>方式 B（描述文件）：</strong>在 <strong>Safari</strong> 中点上方「下载 iOS 桌面描述文件一键安装」，弹窗点<strong>「允许」</strong> → 打开系统 <strong>设置 → 已下载描述文件 → 安装</strong>。</div>
     </div>
   </main>
+
   <script>
     (() => {
+      const PROFILE_MIME = 'application/x-apple-aspen-config';
+      const PROFILE_PATH = './kairo-3d-anthology.mobileconfig';
+      const PROFILE_FILENAME = 'kairo-3d-anthology.mobileconfig';
+
       if (window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) {
         window.location.replace('./index.html');
         return;
       }
-      if (/MicroMessenger|wxwork|Lark|Feishu|DingTalk/i.test(navigator.userAgent || '')) {
+
+      const ua = navigator.userAgent || '';
+      const isNonSafariWebView = /MicroMessenger|wxwork|QQ\/|Lark|Feishu|DingTalk|AlipayClient|CriOS|FxiOS|EdgiOS|Quark|UCBrowser|baiduboxapp/i.test(ua);
+      if (isNonSafariWebView) {
         document.getElementById('wx-tip').classList.add('is-visible');
       }
-      if ('serviceWorker' in navigator && location.protocol === 'https:') {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+      function waitForServiceWorkerControl(timeoutMs) {
+        if (!('serviceWorker' in navigator)) return Promise.resolve(false);
+        if (navigator.serviceWorker.controller) return Promise.resolve(true);
+        return new Promise((resolve) => {
+          let settled = false;
+          const done = (ok) => {
+            if (settled) return;
+            settled = true;
+            resolve(ok);
+          };
+          navigator.serviceWorker.addEventListener('controllerchange', () => done(true), { once: true });
+          navigator.serviceWorker.register('./sw.js')
+            .then(() => navigator.serviceWorker.ready)
+            .then(() => { if (navigator.serviceWorker.controller) done(true); })
+            .catch(() => done(false));
+          setTimeout(() => done(Boolean(navigator.serviceWorker.controller)), timeoutMs);
+        });
       }
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        waitForServiceWorkerControl(2500);
+      }
+
+      const statusBox = document.getElementById('profile-status');
+      function renderStatus(text, isWarn, withCopyBtn) {
+        statusBox.className = 'status-msg is-visible' + (isWarn ? ' is-warn' : '');
+        statusBox.textContent = text;
+        if (withCopyBtn) {
+          const br = document.createElement('br');
+          const cp = document.createElement('button');
+          cp.type = 'button';
+          cp.className = 'copy-btn';
+          cp.textContent = '一键复制本页链接到 Safari 打开';
+          cp.addEventListener('click', () => {
+            navigator.clipboard.writeText(location.href.split('?')[0]).then(() => {
+              cp.textContent = '✓ 已复制！请打开 Safari 粘贴访问';
+            }).catch(() => {});
+          });
+          statusBox.appendChild(br);
+          statusBox.appendChild(cp);
+        }
+      }
+
+      function triggerLinkClick(href, downloadName) {
+        const a = document.createElement('a');
+        a.href = href;
+        if (downloadName) {
+          a.download = downloadName;
+          a.type = PROFILE_MIME;
+        }
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      document.getElementById('install-profile-btn').addEventListener('click', async () => {
+        if (isNonSafariWebView) {
+          renderStatus(
+            '检测到当前处于微信或第三方浏览器（iOS 限制仅原生 Safari 可安装描述文件，第三方浏览器会直接显示代码文字）。请点右上角 ··· 在 Safari 中打开，或复制链接前往 Safari：',
+            true,
+            true
+          );
+          return;
+        }
+
+        const btn = document.getElementById('install-profile-btn');
+        btn.disabled = true;
+        btn.textContent = '正在唤起 iOS 描述文件...';
+
+        try {
+          const controlled = await waitForServiceWorkerControl(1800);
+          if (controlled && navigator.serviceWorker && navigator.serviceWorker.controller) {
+            triggerLinkClick(PROFILE_PATH + '?ota=' + Date.now());
+            renderStatus(
+              '✓ 已发送 Apple 描述文件安装请求！请在 Safari 弹出的提示框点击「允许」，随后打开 iPhone「设置 → 已下载描述文件 → 安装」。',
+              false,
+              false
+            );
+          } else {
+            const resp = await fetch(PROFILE_PATH, { cache: 'no-store' });
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const xml = await resp.text();
+            if (!xml.includes('<plist')) throw new Error('Invalid plist');
+            const blob = new Blob([xml], { type: PROFILE_MIME });
+            const url = URL.createObjectURL(blob);
+            triggerLinkClick(url, PROFILE_FILENAME);
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+            renderStatus(
+              '✓ 已下载描述文件（若处于 Safari 无痕浏览模式，更推荐直接点击 Safari 底部「分享 [↑] → 添加到主屏幕」免设置一键添加！）。',
+              false,
+              false
+            );
+          }
+        } catch (_e) {
+          renderStatus(
+            '未能唤起描述文件，请直接点击 Safari 底部「分享 [↑] → 添加到主屏幕」，免进系统设置即可生成相同的全屏独立图标！',
+            true,
+            false
+          );
+        } finally {
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.textContent = '下载 iOS 桌面描述文件一键安装';
+          }, 1200);
+        }
+      });
     })();
   </script>
 </body>
